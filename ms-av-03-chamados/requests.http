@@ -1,0 +1,74 @@
+### Extensao "REST Client" do VS Code: clique em "Send Request" acima de cada chamada
+
+### 1. Abrir chamado tecnico (id 1)
+POST http://localhost:8081/api/chamados
+Content-Type: application/json
+
+{
+  "nomeCliente": "Maria Souza",
+  "email": "maria@email.com",
+  "telefone": "11999990000",
+  "categoria": "TECNICO",
+  "descricao": "Internet sem conexao desde ontem"
+}
+
+### 2. Abrir chamado financeiro (id 2)
+POST http://localhost:8081/api/chamados
+Content-Type: application/json
+
+{
+  "nomeCliente": "Joao Lima",
+  "email": "joao@email.com",
+  "telefone": "11988880000",
+  "categoria": "FINANCEIRO",
+  "descricao": "Cobranca em duplicidade na fatura"
+}
+
+### 3. Listar chamados
+GET http://localhost:8081/api/chamados
+
+### 4. Consultar chamado
+GET http://localhost:8081/api/chamados/1
+
+### 5. Historico do chamado
+GET http://localhost:8081/api/chamados/1/historico
+
+### 6. Listar chamados tecnicos
+GET http://localhost:8082/api/chamados/tecnico
+
+### 7. Atualizar chamado tecnico
+PUT http://localhost:8082/api/chamados/tecnico/1
+Content-Type: application/json
+
+{
+  "tipoConexao": "FIBRA",
+  "velocidadeContratada": 500,
+  "velocidadeInformada": 20,
+  "possuiSinal": false,
+  "enderecoInstalacao": "Rua das Flores, 100",
+  "necessitaVisita": true
+}
+
+### 8. Consultar chamado tecnico
+GET http://localhost:8082/api/chamados/tecnico/1
+
+### 9. Listar chamados financeiros
+GET http://localhost:8083/api/chamados/financeiro
+
+### 10. Atualizar chamado financeiro (use o id que apareceu no passo 9)
+PUT http://localhost:8083/api/chamados/financeiro/2
+Content-Type: application/json
+
+{
+  "numeroFatura": "FAT-2026-001",
+  "valorFatura": 129.90,
+  "dataVencimento": "2026-11-10",
+  "dataPagamento": "2026-11-09",
+  "formaPagamento": "PIX"
+}
+
+### 11. Consultar chamado financeiro
+GET http://localhost:8083/api/chamados/financeiro/2
+
+### 12. Conferir o Config Server
+GET http://localhost:8888/ticket-service/default

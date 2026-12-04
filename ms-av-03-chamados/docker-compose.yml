@@ -1,0 +1,7 @@
+# Alternativa para subir o Kafka caso voce tenha Docker: docker compose up -d
+services:
+  kafka:
+    image: apache/kafka:4.4.0
+    container_name: kafka
+    ports:
+      - "9092:9092"
